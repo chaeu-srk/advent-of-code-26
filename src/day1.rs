@@ -11,11 +11,20 @@ pub fn main() {
 
     let id_count = get_id_count(&ids);
 
-    let mut sorted: Vec<_> = id_count.iter().map(|(k, v)| (*k, *v)).collect();
-    sorted.sort_by_key(|&(_, val)| val);
+    let mut sorted: Vec<_> = id_count
+        .iter()
+        .map(|(k, v)| (*k, *v)) // store the underlying value instead of the reference
+        .collect();
 
-    let last_3 = &sorted[sorted.len() - 3..];
-    let res1: i32 = last_3.iter().map(|&(a, _)| a).product();
+    sorted.sort_by_key(|&(_, val)| val); // takes 2nd value from tuple to use to sort
+
+    // get a slice for the last 3 elements
+    // will panic if not enough elements
+    let last_3 = &sorted[sorted.len() - 3..]; 
+    let res1: i32 = last_3
+        .iter()
+        .map(|&(a, _)| a) // map the array to just 1st value of tuple
+        .product();
 
     let first_3 = &sorted[..3];
     let res2: i32 = first_3.iter().map(|&(a, _)| a).product();
