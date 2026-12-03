@@ -1,4 +1,5 @@
 mod day1;
+mod day2;
 
 fn main() {
     let day = std::env::args().nth(1).expect("no day given");
@@ -6,6 +7,7 @@ fn main() {
 
     match day {
         1 => day1::main(),
+        2 => day2::main(),
         _ => print!("bad day :(\n"),
     }
 }
